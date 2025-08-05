@@ -1,0 +1,244 @@
+services:
+  go-hello:
+    build:
+      context: ./go
+      dockerfile: Dockerfile
+    command: ["go", "run", "/app/hello/main.go"]
+    volumes:
+      - ./go:/app
+    networks:
+      - demo-network
+  go-http:
+    build:
+      context: ./go
+      dockerfile: Dockerfile
+    command: ["go", "run", "/app/http/main.go"]
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./go:/app
+    networks:
+      - demo-network
+  go-strength:
+    build:
+      context: ./go
+      dockerfile: Dockerfile
+    command: ["go", "run", "/app/strength/main.go"]
+    volumes:
+      - ./go:/app
+    networks:
+      - demo-network
+  deno-hello:
+    build:
+      context: ./deno
+      dockerfile: Dockerfile
+    command: ["deno", "run", "/app/hello/main.ts"]
+    volumes:
+      - ./deno:/app
+    networks:
+      - demo-network
+  deno-http:
+    build:
+      context: ./deno
+      dockerfile: Dockerfile
+    command: ["deno", "run", "--allow-net", "/app/http/main.ts"]
+    ports:
+      - "8081:8000"
+    volumes:
+      - ./deno:/app
+    networks:
+      - demo-network
+  deno-strength:
+    build:
+      context: ./deno
+      dockerfile: Dockerfile
+    command: ["deno", "run", "--allow-read", "/app/strength/main.ts"]
+    volumes:
+      - ./deno:/app
+    networks:
+      - demo-network
+  kotlin-hello:
+    build:
+      context: ./kotlin
+      dockerfile: Dockerfile
+    command:
+      [
+        "sh",
+        "-c",
+        "kotlinc /app/hello/Main.kt -include-runtime -d /tmp/hello.jar && java -jar /tmp/hello.jar",
+      ]
+    volumes:
+      - ./kotlin:/app
+    networks:
+      - demo-network
+  kotlin-http:
+    build:
+      context: ./kotlin
+      dockerfile: Dockerfile
+    command: ["sh", "-c", "cd /app/http && gradle run"]
+    ports:
+      - "8082:8080"
+    volumes:
+      - ./kotlin:/app
+    networks:
+      - demo-network
+  kotlin-strength:
+    build:
+      context: ./kotlin
+      dockerfile: Dockerfile
+    command: ["sh", "-c", "cd /app/strength && gradle run"]
+    volumes:
+      - ./kotlin:/app
+    networks:
+      - demo-network
+  java-hello:
+    build:
+      context: ./java
+      dockerfile: Dockerfile
+    command: ["java", "/app/hello/HelloWorld.java"]
+    volumes:
+      - ./java:/app
+    networks:
+      - demo-network
+  java-http:
+    build:
+      context: ./java
+      dockerfile: Dockerfile
+    command: ["sh", "-c", "cd /app/http && mvn spring-boot:run"]
+    ports:
+      - "8083:8080"
+    volumes:
+      - ./java:/app
+    networks:
+      - demo-network
+  java-strength:
+    build:
+      context: ./java
+      dockerfile: Dockerfile
+    command: ["sh", "-c", "cd /app/strength && mvn spring-boot:run"]
+    ports:
+      - "8084:8080"
+    volumes:
+      - ./java:/app
+    networks:
+      - demo-network
+  rust-hello:
+    build:
+      context: ./rust
+      dockerfile: Dockerfile
+    command: ["sh", "-c", "cd /app/hello && cargo run"]
+    volumes:
+      - ./rust:/app
+    networks:
+      - demo-network
+  rust-http:
+    build:
+      context: ./rust
+      dockerfile: Dockerfile
+    command: ["sh", "-c", "cd /app/http && cargo run"]
+    ports:
+      - "8085:3000"
+    volumes:
+      - ./rust:/app
+    networks:
+      - demo-network
+  rust-strength:
+    build:
+      context: ./rust
+      dockerfile: Dockerfile
+    command: ["sh", "-c", "cd /app/strength && cargo run"]
+    volumes:
+      - ./rust:/app
+    networks:
+      - demo-network
+  python-hello:
+    build:
+      context: ./python3
+      dockerfile: Dockerfile
+    command: ["python", "/app/hello/main.py"]
+    volumes:
+      - ./python3:/app
+    networks:
+      - demo-network
+  python-http:
+    build:
+      context: ./python3
+      dockerfile: Dockerfile
+    command: ["python", "/app/http/main.py"]
+    ports:
+      - "8086:8000"
+    volumes:
+      - ./python3:/app
+    networks:
+      - demo-network
+  python-strength:
+    build:
+      context: ./python3
+      dockerfile: Dockerfile
+    command: ["python", "/app/strength/main.py"]
+    volumes:
+      - ./python3:/app
+    networks:
+      - demo-network
+  nim-hello:
+    build:
+      context: ./nim
+      dockerfile: Dockerfile
+    command: ["sh", "-c", "nim c -r /app/hello/main.nim"]
+    volumes:
+      - ./nim:/app
+    networks:
+      - demo-network
+  nim-http:
+    build:
+      context: ./nim
+      dockerfile: Dockerfile
+    command: ["sh", "-c", "nim c -r /app/http/main.nim"]
+    ports:
+      - "8087:8080"
+    volumes:
+      - ./nim:/app
+    networks:
+      - demo-network
+  nim-strength:
+    build:
+      context: ./nim
+      dockerfile: Dockerfile
+    command: ["sh", "-c", "nim c -r /app/strength/main.nim"]
+    volumes:
+      - ./nim:/app
+    networks:
+      - demo-network
+  fsharp-hello:
+    build:
+      context: ./fsharp
+      dockerfile: Dockerfile
+    command: ["dotnet", "run", "--project", "/app/hello"]
+    volumes:
+      - ./fsharp:/app
+    networks:
+      - demo-network
+  fsharp-http:
+    build:
+      context: ./fsharp
+      dockerfile: Dockerfile
+    command: ["dotnet", "run", "--project", "/app/http"]
+    ports:
+      - "8088:5000"
+    volumes:
+      - ./fsharp:/app
+    networks:
+      - demo-network
+  fsharp-strength:
+    build:
+      context: ./fsharp
+      dockerfile: Dockerfile
+    command: ["dotnet", "run", "--project", "/app/strength"]
+    volumes:
+      - ./fsharp:/app
+    networks:
+      - demo-network
+
+networks:
+  demo-network:
+    driver: bridge
